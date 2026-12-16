@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дасгал хөдөлгөөн | Нээлттэй Цонх</title>
+<meta name="description" content="Биеийн идэвхтэй хөдөлгөөн ба бие бялдрын чийрэгжилт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='48' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M74 56L35 72V176L74 186M166 56L205 72V176L166 186' stroke-width='11.5'/%3E%3Cpath d='M120 48V192M74 114H166' stroke-width='11'/%3E%3Crect x='74' y='48' width='92' height='144' rx='10' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-page="exercise">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
+<header>
+  <nav class="wrap" aria-label="Үндсэн цэс">
+    <a class="brand" href="index.html" aria-label="Нээлттэй Цонх - нүүр" title="Нүүр хуудас · лого дээр дарж цонхыг нээх/хаах">
+      <span class="open-window-btn is-open" aria-hidden="true">
+        <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="windowGlowNav" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="window-glow" x="64" y="38" width="112" height="164" rx="16" fill="url(#windowGlowNav)" />
+          <g class="shutter-left"><path d="M74 56 L35 72 V176 L74 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g class="shutter-right"><path d="M166 56 L205 72 V176 L166 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <line x1="120" y1="48" x2="120" y2="192" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <line x1="74" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <rect x="74" y="48" width="92" height="144" rx="10" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Нээлттэй Цонх
+    </a>
+    <div class="links" id="links">
+      <a href="index.html">Танилцуулга</a>
+      <a href="nutrition.html">Хоол тэжээл</a>
+      <a href="firstaid.html">Анхны тусламж</a>
+      <a href="exercise.html" aria-current="page">Дасгал хөдөлгөөн</a>
+      <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </div>
+    <div class="nav-tools">
+      <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
+      <button id="menu" aria-label="Цэс">☰</button>
+    </div>
+  </nav>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="Харагдах байдлын тохиргоо" hidden>
+    <h3>Загвар</h3>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-opt="dark" aria-pressed="true"><span>🌙</span>Харанхуй</button>
+      <button type="button" data-theme-opt="light" aria-pressed="false"><span>☀️</span>Гэгээтэй</button>
+      <button type="button" data-theme-opt="cb" aria-pressed="false"><span>👁</span>Өнгө ялгах</button>
+    </div>
+    <h3>Үсгийн хэмжээ</h3>
+    <div class="sizebar">
+      <button type="button" id="size-dec" aria-label="Үсгийг жижигрүүлэх">A−</button>
+      <output id="size-val" aria-live="polite">100%</output>
+      <button type="button" id="size-inc" aria-label="Үсгийг томруулах">A+</button>
+    </div>
+    <p class="tiny">"Өнгө ялгах" горим нь өнгө ялгахад бэрхшээлтэй хүмүүст зориулсан палитр, өндөр контраст, холбоос дор зураас, сонгосон хариултад ✓ тэмдэг ашиглана.</p>
+    <button type="button" class="reset" id="a11y-reset">Анхны тохиргоо руу буцаах</button>
+  </div>
+</header>
+
+<main id="top">
+    <section class="pagehead">
+      <div class="wrap">
+        <p class="eyebrow">Дасгал хөдөлгөөн</p>
+        <h1>Өдөр бүр<br>бага багаар хөдөл.</h1>
+        <p class="lead">Биеийн идэвхтэй хөдөлгөөн ба бие бялдрын чийрэгжилт.</p>
+      </div>
+    </section>
+    <section class="pagebody">
+      <div class="wrap">
+        <h2 style="font-size:1.6rem;margin-bottom:1.2rem;text-align:center">Хэр хөдлөх вэ?</h2>
+        <div class="facts">
+          <div class="fact"><b>150–300 мин</b><span>Насанд хүрэгчид долоо хоногт дунд зэргийн эрчимтэй хөдөлгөөн (эсвэл 75–150 мин хүчтэй)</span></div>
+          <div class="fact"><b>2+ өдөр</b><span>Булчинг чангалах дасгал, долоо хоногт</span></div>
+          <div class="fact"><b>60 мин</b><span>Хүүхэд, өсвөр насныханд өдөр бүр дунджаар дунд ба хүчтэй эрчимтэй хөдөлгөөн</span></div>
+          <div class="fact"><b>3+ өдөр</b><span>65-аас дээш настанд тэнцвэр, уналтаас сэргийлэх дасгал</span></div>
+        </div>
+        <p class="note" style="text-align:center;margin:-1rem 0 1rem">Эх сурвалж: ДЭМБ-ын биеийн хөдөлгөөний зөвлөмж. Бага хөдөлгөөн ч огт хөдлөхгүй байснаас дээр.</p>
+        <div class="callout" style="margin-bottom:3rem"><b>Эрчмийг хэрхэн таних вэ?</b> Дунд зэрэг: ярьж чадах боловч дуулж чадахгүй (хурдан алхах, дугуй унах). Хүчтэй: хэдхэн үг хэлэхэд амьсгаа давчдана (гүйх, хурдтай уул өгсөх).</div>
+
+        <div class="meter">
+          <h2 style="font-size:1.4rem;margin-bottom:.3rem">Долоо хоногийн тооцоолуур</h2>
+          <p style="color:var(--muted);font-size:.95rem">Энэ долоо хоногт хийсэн хөдөлгөөнөө оруулаад зорилтдоо хэр ойр байгаагаа хар. Хүчтэй эрчимтэй минут 2 дахин тооцогдоно.</p>
+          <div class="row2">
+            <div><label for="ex-mod">Дунд зэргийн эрчим (мин)</label><input type="number" id="ex-mod" min="0" max="3000" step="5" value="0" inputmode="numeric"></div>
+            <div><label for="ex-vig">Хүчтэй эрчим (мин)</label><input type="number" id="ex-vig" min="0" max="3000" step="5" value="0" inputmode="numeric"></div>
+          </div>
+          <div class="big" id="ex-total">0 мин</div>
+          <div class="track" style="margin:.7rem 0"><div class="fill" id="ex-fill"></div></div>
+          <p style="color:var(--muted);font-size:.92rem" id="ex-msg" role="status">Доод зорилт: 150 минут.</p>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3.5rem 0 1.2rem;text-align:center">Чийрэгжилтийн 4 төрөл</h2>
+        <div class="grid" style="margin-top:0">
+          <div class="card"><div class="ico">🏃</div><h3>Тэсвэр</h3><p>Зүрх, уушгийг хөгжүүлнэ. Хурдан алхах, гүйх, дугуй, усанд сэлэх, бүжиг.</p></div>
+          <div class="card"><div class="ico">💪</div><h3>Хүч чадал</h3><p>Булчин, ясыг бэхжүүлнэ. Өөрийн жингээр хийх дасгал, резин, жин өргөх.</p></div>
+          <div class="card"><div class="ico">🧘</div><h3>Уян хатан байдал</h3><p>Үе мөчний хөдөлгөөнийг сайжруулж, гэмтлээс сэргийлнэ. Суналт, йог.</p></div>
+          <div class="card"><div class="ico">⚖️</div><h3>Тэнцвэр</h3><p>Уналтаас сэргийлнэ, ялангуяа настанд чухал. Нэг хөл дээр зогсох, тай чи.</p></div>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3.5rem 0 1.2rem;text-align:center">Гэрийн дасгалын жишээ</h2>
+        <div class="grid" style="margin-top:0">
+          <div class="card"><h3>Дасгал эхлэхээс өмнө</h3><p>5–10 минут дулаацаж, үеийг хөнгөн хөдөлгөөнд оруул (алхах, мөр, тэнхлэг тойруулах). Дуустал нь аажмаар намжааж, 5 минут суналт хий.</p></div>
+          <div class="card">
+            <h3>Эхлэгчдэд (тоног төхөөрөмжгүй)</h3>
+            <ul class="check">
+              <li><b>Суулт:</b> 2–3 удаа × 10</li>
+              <li><b>Түлхэлт</b> (ханан дээр эсвэл өвдөг дээр): 2–3 × 8–10</li>
+              <li><b>Гүүр</b> (хэвтээд аарцгаа өргөх): 2–3 × 12</li>
+              <li><b>Хавтан</b> (planka): 2–3 × 20–30 сек</li>
+              <li><b>Алхаа шагайсан суулт:</b> 2 × 8 тал тус бүр</li>
+              <li><b>Нэг хөл дээр тэнцвэр:</b> 2 × 20–30 сек</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3.5rem 0 1.2rem;text-align:center">Долоо хоногийн жишиг төлөвлөгөө</h2>
+        <div class="week">
+          <div class="day"><b>Даваа</b><span>30 мин хурдан алхалт</span></div>
+          <div class="day"><b>Мягмар</b><span>Гэрийн хүч чадлын дасгал, 25 мин</span></div>
+          <div class="day"><b>Лхагва</b><span>30 мин дугуй, сэлэлт эсвэл бүжиг</span></div>
+          <div class="day"><b>Пүрэв</b><span>Суналт, тэнцвэр, 20 мин</span></div>
+          <div class="day"><b>Баасан</b><span>Хүч чадлын дасгал, 25 мин</span></div>
+          <div class="day"><b>Бямба</b><span>45 мин алхалт, цэцэрлэгт хүрээлэнд</span></div>
+          <div class="day"><b>Ням</b><span>Амралт, хөнгөн алхалт</span></div>
+        </div>
+
+        <div class="grid" style="margin-top:2rem">
+          <div class="card"><div class="ico">❄️</div><h3>Өвлийн улиралд</h3><p>Хүйтэнд гадаа хөдлөхдөө давхарлан дулаан хувцаслаж, малгай, бээлий өмс. Агаарын бохирдол ихтэй өдөр гадаа хүчтэй дасгалаас зайлсхий, гэртээ эсвэл заалны дасгалд шилж.</p></div>
+          <div class="card"><div class="ico">🪑</div><h3>Сууж ажилладаг бол</h3><p>Нэг цаг тутамд 2–3 минут босч, суналт хий, шатаар яв. Богино хөдөлгөөн ч гэсэн нийлээд тус болно.</p></div>
+        </div>
+        <div class="callout warn"><b>Зогсоод, эмчид хандах:</b> дасгалын үеэр цээжээр өвдөх, толгой эргэх, ухаан бүдгэрэх, амьсгал ер бусаар давчдах шинж илэрвэл зогс. Хүнд бол 103 руу залга. Зүрх, архаг өвчтэй, жирэмсэн, эсвэл удаан хөдөлгөөнгүй байсан хүн шинэ хөтөлбөр эхлэхээсээ өмнө эмчтэй зөвлөлдөнө үү.</div>
+      </div>
+    </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Сайтын хэсгүүд">
+    <a href="index.html">Танилцуулга</a>
+    <a href="nutrition.html">Хоол тэжээл</a>
+    <a href="firstaid.html">Анхны тусламж</a>
+    <a href="exercise.html" aria-current="page">Дасгал хөдөлгөөн</a>
+    <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </nav>
+    <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
+  </div>
+  <div class="wrap hint">
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хуудас солих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Дээш буцах">↑</button>
+
+<dialog id="help">
+  <h3>Гарын товчлол</h3>
+  <ul>
+    <li><span>Танилцуулга</span><kbd>1</kbd></li>
+    <li><span>Хоол тэжээл</span><kbd>2</kbd></li>
+    <li><span>Анхны тусламж</span><kbd>3</kbd></li>
+    <li><span>Дасгал хөдөлгөөн</span><kbd>4</kbd></li>
+    <li><span>Өвчин, сэргийлэлт</span><kbd>5</kbd></li>
+    <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
+    <li><span>Энэ цонх</span><kbd>?</kbd></li>
+    <li><span>Хаах</span><kbd>Esc</kbd></li>
+  </ul>
+  <button type="button" class="pill" id="help-close" style="border:0;cursor:pointer;font:inherit">Ойлголоо</button>
+</dialog>
+
+<script src="assets/common.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>

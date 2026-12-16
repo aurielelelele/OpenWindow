@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хоол тэжээл | Нээлттэй Цонх</title>
+<meta name="description" content="Эрүүл хоол хүнс, аминдэм ба эрдэс бодисын талаарх мэдээлэл.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='48' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M74 56L35 72V176L74 186M166 56L205 72V176L166 186' stroke-width='11.5'/%3E%3Cpath d='M120 48V192M74 114H166' stroke-width='11'/%3E%3Crect x='74' y='48' width='92' height='144' rx='10' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-page="nutrition">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
+<header>
+  <nav class="wrap" aria-label="Үндсэн цэс">
+    <a class="brand" href="index.html" aria-label="Нээлттэй Цонх - нүүр" title="Нүүр хуудас · лого дээр дарж цонхыг нээх/хаах">
+      <span class="open-window-btn is-open" aria-hidden="true">
+        <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="windowGlowNav" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="window-glow" x="64" y="38" width="112" height="164" rx="16" fill="url(#windowGlowNav)" />
+          <g class="shutter-left"><path d="M74 56 L35 72 V176 L74 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g class="shutter-right"><path d="M166 56 L205 72 V176 L166 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <line x1="120" y1="48" x2="120" y2="192" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <line x1="74" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <rect x="74" y="48" width="92" height="144" rx="10" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Нээлттэй Цонх
+    </a>
+    <div class="links" id="links">
+      <a href="index.html">Танилцуулга</a>
+      <a href="nutrition.html" aria-current="page">Хоол тэжээл</a>
+      <a href="firstaid.html">Анхны тусламж</a>
+      <a href="exercise.html">Дасгал хөдөлгөөн</a>
+      <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </div>
+    <div class="nav-tools">
+      <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
+      <button id="menu" aria-label="Цэс">☰</button>
+    </div>
+  </nav>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="Харагдах байдлын тохиргоо" hidden>
+    <h3>Загвар</h3>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-opt="dark" aria-pressed="true"><span>🌙</span>Харанхуй</button>
+      <button type="button" data-theme-opt="light" aria-pressed="false"><span>☀️</span>Гэгээтэй</button>
+      <button type="button" data-theme-opt="cb" aria-pressed="false"><span>👁</span>Өнгө ялгах</button>
+    </div>
+    <h3>Үсгийн хэмжээ</h3>
+    <div class="sizebar">
+      <button type="button" id="size-dec" aria-label="Үсгийг жижигрүүлэх">A−</button>
+      <output id="size-val" aria-live="polite">100%</output>
+      <button type="button" id="size-inc" aria-label="Үсгийг томруулах">A+</button>
+    </div>
+    <p class="tiny">"Өнгө ялгах" горим нь өнгө ялгахад бэрхшээлтэй хүмүүст зориулсан палитр, өндөр контраст, холбоос дор зураас, сонгосон хариултад ✓ тэмдэг ашиглана.</p>
+    <button type="button" class="reset" id="a11y-reset">Анхны тохиргоо руу буцаах</button>
+  </div>
+</header>
+
+<main id="top">
+    <section class="pagehead">
+      <div class="wrap">
+        <p class="eyebrow">Хоол тэжээл</p>
+        <h1>Зөв хооллож,<br>эрүүл амьдарья.</h1>
+        <p class="lead">Эрүүл хоол хүнс, аминдэм, эрдэс бодисын талаарх энгийн, нотолгоонд суурилсан мэдээлэл.</p>
+      </div>
+    </section>
+    <section class="pagebody">
+      <div class="wrap">
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Хоол тэжээлийн хэсгүүд">
+            <button type="button" role="tab" id="tab-food" aria-selected="true" aria-controls="panel-food">🥗 Эрүүл хоол хүнс</button>
+            <button type="button" role="tab" id="tab-vit" aria-selected="false" aria-controls="panel-vit" tabindex="-1">💊 Аминдэм, эрдэс бодис</button>
+          </div>
+        </div>
+
+        <!-- Эрүүл хоол хүнс -->
+        <div class="tabpanel" id="panel-food" role="tabpanel" aria-labelledby="tab-food">
+          <div class="plate-wrap">
+            <div class="plate" role="img" aria-label="Тавагны харьцаа: хагас нь ногоо, жимс; дөрөвний нэг нь үр тариа; дөрөвний нэг нь уураг"></div>
+            <ul class="legend">
+              <li><i style="background:#34c759"></i><div><b>Ногоо, жимс · тавагны ≈ ½</b><span>Олон төрлийн, олон өнгийн ногоо, жимс. Өнгө бүр өөр өөр шим тэжээл өгдөг.</span></div></li>
+              <li><i style="background:#ffcc00"></i><div><b>Бүтэн үр тариа · ≈ ¼</b><span>Бүдүүн гурил, бор будаа, овъёос зэрэг. Цагаан гурил, цагаан будаанаас илүү.</span></div></li>
+              <li><i style="background:#ff6b6b"></i><div><b>Уураг · ≈ ¼</b><span>Мах, загас, өндөг, шош, вандуй, самар. Боловсруулсан хиам, зайдасыг цөөн хэрэглэнэ.</span></div></li>
+              <li><i style="background:transparent;border:2px solid var(--muted)"></i><div><b>Ундаа, тос</b><span>Ундаанд ус, цай. Чихэрлэг ундаа цөөн. Хоолны тосыг бага хэмжээгээр, ургамлын тосыг илүүд үзнэ.</span></div></li>
+            </ul>
+          </div>
+
+          <div class="facts">
+            <div class="fact"><b>400 г+</b><span>Өдөрт хүнсний ногоо, жимс (ойролцоогоор 5 порц)</span></div>
+            <div class="fact"><b>&lt; 5 г</b><span>Өдөрт давс (нэг цайны халбагаас бага)</span></div>
+            <div class="fact"><b>&lt; 10%</b><span>Чөлөөт чихэр, өдрийн илчлэгийн (5%-иас бага бол сайн)</span></div>
+            <div class="fact"><b>&lt; 30%</b><span>Нийт өөх тос, өдрийн илчлэгийн</span></div>
+          </div>
+          <p class="note" style="text-align:center;margin:-1rem 0 2.5rem">Тоон зөвлөмжийн эх сурвалж: Дэлхийн эрүүл мэндийн байгууллага (ДЭМБ)-ын хоолны дэглэмийн зөвлөмж.</p>
+
+          <h2 style="font-size:1.6rem;margin-bottom:1.2rem">Өдөр тутмын жижиг алхмууд</h2>
+          <div class="grid" style="margin-top:0">
+            <div class="card"><div class="ico">🧂</div><h3>Давсыг аажмаар бууруул</h3><p>Сүүтэй цай, бэлэн хоол, боловсруулсан махан бүтээгдэхүүнд давс их байдаг. Хоолондоо давсыг бага хийж, амтлагчийг сонгон хэрэглээрэй.</p></div>
+            <div class="card"><div class="ico">🥕</div><h3>Хоол болгондоо ногоо</h3><p>Хоол бүрт ногоо нэм. Өвөл хөлдөөсөн, шингэлсэн ногоо болон чацаргана, нэрс зэрэг орон нутгийн жимсийг ашиглаж болно.</p></div>
+            <div class="card"><div class="ico">💧</div><h3>Чихэрлэг ундааг усаар солих</h3><p>Ундаа, шүүс, чихэрт орсон чөлөөт чихэр хурдан хуримтлагддаг. Цангахад ус, чихэргүй цай сонго.</p></div>
+            <div class="card"><div class="ico">🍳</div><h3>Хоол бэлтгэх арга</h3><p>Шарахаас илүү чанах, жигнэх, чигнэх аргыг түлхүү хэрэглэ. Харагдахуйц өөх тосыг тайрч хас.</p></div>
+            <div class="card"><div class="ico">🏷️</div><h3>Шошгыг уншиж сур</h3><p>Савласан бүтээгдэхүүний шошгоос давс, чихэр, өөх тосны хэмжээг харьцуулж сонго.</p></div>
+            <div class="card"><div class="ico">⏰</div><h3>Тогтмол цагт, аажуу ид</h3><p>Хоолоо цаг тухайд нь, аажуухан зажлан иднэ. Өдрийг хоол алгасалгүй эхэл, өглөөний цайгаа орхихгүй.</p></div>
+          </div>
+          <div class="callout"><b>Анхаарах:</b> Жирэмсэн, хөхүүл эх, хүүхэд, настан, мөн чихрийн шижин, даралт зэрэг архаг өвчтэй хүн хоолны дэглэмээ өөрчлөхөөсөө өмнө эмч эсвэл диетологтой зөвлөлдөнө үү.</div>
+        </div>
+
+        <!-- Аминдэм, эрдэс бодис -->
+        <div class="tabpanel" id="panel-vit" role="tabpanel" aria-labelledby="tab-vit" hidden>
+          <div class="chips" style="justify-content:center">
+            <button type="button" class="chip" data-vf="all" aria-pressed="true">Бүгд</button>
+            <button type="button" class="chip" data-vf="bone" aria-pressed="false">🦴 Яс</button>
+            <button type="button" class="chip" data-vf="immune" aria-pressed="false">🛡️ Дархлаа</button>
+            <button type="button" class="chip" data-vf="blood" aria-pressed="false">🩸 Цус</button>
+            <button type="button" class="chip" data-vf="vision" aria-pressed="false">👁 Хараа</button>
+            <button type="button" class="chip" data-vf="nerve" aria-pressed="false">🧠 Мэдрэл</button>
+          </div>
+          <div class="vgrid2">
+            <article class="vit" data-tags="vision immune"><h3><em>A</em>А аминдэм</h3><p>Хараа, арьс, дархлааны үйл ажиллагаанд чухал.</p><p class="src"><b>Хаанаас:</b> элэг, өндөг, сүү, лууван, ногоон навчит ногоо.</p></article>
+            <article class="vit" data-tags="blood nerve"><h3><em>B12</em>B12 аминдэм</h3><p>Цусны эс бүтэх, мэдрэлийн үйл ажиллагаанд хэрэгтэй.</p><p class="src"><b>Хаанаас:</b> мах, загас, өндөг, сүү. <b>Анхаар:</b> амьтны гаралтай хоол хэрэглэдэггүй хүн нэмэлтийн талаар эмчээс асууна.</p></article>
+            <article class="vit" data-tags="blood"><h3><em>B9</em>Фолат</h3><p>Цусны улаан эс бүтэх, жирэмсэн үед ургийн хөгжилд чухал.</p><p class="src"><b>Хаанаас:</b> ногоон навчит ногоо, шош, вандуй, цитрус жимс.</p></article>
+            <article class="vit" data-tags="immune blood"><h3><em>C</em>С аминдэм</h3><p>Дархлаа, шарх эдгэрэх, төмрийн шингээлтэд тусална.</p><p class="src"><b>Хаанаас:</b> чацаргана, чинжүү, байцаа, цитрус жимс. Халаахад ихээхэн алдагддаг.</p></article>
+            <article class="vit" data-tags="bone immune"><h3><em>D</em>D аминдэм</h3><p>Кальцийн шингээлт, яс, дархлаанд хэрэгтэй.</p><p class="src"><b>Хаанаас:</b> нарны гэрэл, тослог загас, өндөгний шар, баяжуулсан бүтээгдэхүүн. <b>Анхаар:</b> өвөл нар багатай тул хэрэгцээгээ эмчээр шинжлүүлэх нь зүйтэй.</p></article>
+            <article class="vit" data-tags="immune"><h3><em>E</em>Е аминдэм</h3><p>Эсийг хор уршгаас хамгаалах антиоксидант.</p><p class="src"><b>Хаанаас:</b> самар, үр, ургамлын тос.</p></article>
+            <article class="vit" data-tags="blood bone"><h3><em>K</em>К аминдэм</h3><p>Цус бүлэгнэх, ясны эрүүл мэндэд оролцоно.</p><p class="src"><b>Хаанаас:</b> ногоон навчит ногоо. <b>Анхаар:</b> цус шингэлэх эм ууж буй хүн хэрэглээгээ эмчтэй зөвлөнө.</p></article>
+            <article class="vit" data-tags="bone"><h3><em>Ca</em>Кальци</h3><p>Яс, шүд, булчингийн үйл ажиллагаанд хэрэгтэй.</p><p class="src"><b>Хаанаас:</b> сүү, тараг, ааруул, бяслаг, ногоон навчит ногоо.</p></article>
+            <article class="vit" data-tags="blood"><h3><em>Fe</em>Төмөр</h3><p>Цусны хемоглобин бүтээнэ. Дутвал ядрах, цонхийх шинж гарна.</p><p class="src"><b>Хаанаас:</b> улаан мах, элэг, шош, вандуй. С аминдэмтэй хамт шингэнэ. Хоолтой хамт хэт их цай уувал шингээлт буурна.</p></article>
+            <article class="vit" data-tags=""><h3><em>I</em>Иод</h3><p>Бамбай булчирхайн үйл ажиллагаа, хүүхдийн оюун ухааны хөгжилд чухал.</p><p class="src"><b>Хаанаас:</b> иоджуулсан давс, далайн загас. Иодтой давсыг сонгохын зэрэгцээ нийт давсны хэмжээгээ хязгаарлана.</p></article>
+            <article class="vit" data-tags="immune"><h3><em>Zn</em>Цайр</h3><p>Дархлаа, шарх эдгэрэхэд оролцоно.</p><p class="src"><b>Хаанаас:</b> мах, самар, үр, шош, вандуй.</p></article>
+          </div>
+          <div class="callout warn"><b>Нэмэлт бүтээгдэхүүн хоолыг орлохгүй.</b> Ихэнх хүнд тэнцвэртэй хоол хангалттай. А, D аминдэм, төмөр зэргийг эмчийн зөвлөгөөгүйгээр өндөр тунгаар удаан хэрэглэвэл хордох эрсдэлтэй. Дутагдалтай эсэхийг шинжилгээгээр тогтооно.</div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Сайтын хэсгүүд">
+    <a href="index.html">Танилцуулга</a>
+    <a href="nutrition.html" aria-current="page">Хоол тэжээл</a>
+    <a href="firstaid.html">Анхны тусламж</a>
+    <a href="exercise.html">Дасгал хөдөлгөөн</a>
+    <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </nav>
+    <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
+  </div>
+  <div class="wrap hint">
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хуудас солих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Дээш буцах">↑</button>
+
+<dialog id="help">
+  <h3>Гарын товчлол</h3>
+  <ul>
+    <li><span>Танилцуулга</span><kbd>1</kbd></li>
+    <li><span>Хоол тэжээл</span><kbd>2</kbd></li>
+    <li><span>Анхны тусламж</span><kbd>3</kbd></li>
+    <li><span>Дасгал хөдөлгөөн</span><kbd>4</kbd></li>
+    <li><span>Өвчин, сэргийлэлт</span><kbd>5</kbd></li>
+    <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
+    <li><span>Энэ цонх</span><kbd>?</kbd></li>
+    <li><span>Хаах</span><kbd>Esc</kbd></li>
+  </ul>
+  <button type="button" class="pill" id="help-close" style="border:0;cursor:pointer;font:inherit">Ойлголоо</button>
+</dialog>
+
+<script src="assets/common.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>

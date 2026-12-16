@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анхны тусламж | Нээлттэй Цонх</title>
+<meta name="description" content="Яаралтай тусламжийн үндсэн заавар: сэхээн, цус алдалт, түлэгдэлт, хахах.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='48' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M74 56L35 72V176L74 186M166 56L205 72V176L166 186' stroke-width='11.5'/%3E%3Cpath d='M120 48V192M74 114H166' stroke-width='11'/%3E%3Crect x='74' y='48' width='92' height='144' rx='10' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-page="firstaid">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
+<header>
+  <nav class="wrap" aria-label="Үндсэн цэс">
+    <a class="brand" href="index.html" aria-label="Нээлттэй Цонх - нүүр" title="Нүүр хуудас · лого дээр дарж цонхыг нээх/хаах">
+      <span class="open-window-btn is-open" aria-hidden="true">
+        <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="windowGlowNav" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="window-glow" x="64" y="38" width="112" height="164" rx="16" fill="url(#windowGlowNav)" />
+          <g class="shutter-left"><path d="M74 56 L35 72 V176 L74 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g class="shutter-right"><path d="M166 56 L205 72 V176 L166 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <line x1="120" y1="48" x2="120" y2="192" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <line x1="74" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <rect x="74" y="48" width="92" height="144" rx="10" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Нээлттэй Цонх
+    </a>
+    <div class="links" id="links">
+      <a href="index.html">Танилцуулга</a>
+      <a href="nutrition.html">Хоол тэжээл</a>
+      <a href="firstaid.html" aria-current="page">Анхны тусламж</a>
+      <a href="exercise.html">Дасгал хөдөлгөөн</a>
+      <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </div>
+    <div class="nav-tools">
+      <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
+      <button id="menu" aria-label="Цэс">☰</button>
+    </div>
+  </nav>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="Харагдах байдлын тохиргоо" hidden>
+    <h3>Загвар</h3>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-opt="dark" aria-pressed="true"><span>🌙</span>Харанхуй</button>
+      <button type="button" data-theme-opt="light" aria-pressed="false"><span>☀️</span>Гэгээтэй</button>
+      <button type="button" data-theme-opt="cb" aria-pressed="false"><span>👁</span>Өнгө ялгах</button>
+    </div>
+    <h3>Үсгийн хэмжээ</h3>
+    <div class="sizebar">
+      <button type="button" id="size-dec" aria-label="Үсгийг жижигрүүлэх">A−</button>
+      <output id="size-val" aria-live="polite">100%</output>
+      <button type="button" id="size-inc" aria-label="Үсгийг томруулах">A+</button>
+    </div>
+    <p class="tiny">"Өнгө ялгах" горим нь өнгө ялгахад бэрхшээлтэй хүмүүст зориулсан палитр, өндөр контраст, холбоос дор зураас, сонгосон хариултад ✓ тэмдэг ашиглана.</p>
+    <button type="button" class="reset" id="a11y-reset">Анхны тохиргоо руу буцаах</button>
+  </div>
+</header>
+
+<main id="top">
+    <section class="pagehead">
+      <div class="wrap">
+        <p class="eyebrow">Анхны тусламж</p>
+        <h1>Тайван байж,<br>зөв үйлд.</h1>
+        <p class="lead">Яаралтай тусламжийн үндсэн заавар. Эмч ирэхээс өмнөх эхний минутууд амь нас авардаг.</p>
+      </div>
+    </section>
+    <section class="pagebody">
+      <div class="wrap">
+        <div class="emergency">
+          <div>
+            <h3>Амь насанд аюултай нөхцөл байна уу?</h3>
+            <p>Эхлээд 103 руу залгана. Операторын зааврыг дагаж, утсаа таслалгүй байна.</p>
+          </div>
+          <a class="call" href="tel:103">📞 103</a>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3rem 0 0;text-align:center">Эхний 5 алхам</h2>
+        <div class="steps" style="margin-top:1.5rem">
+          <div class="step"><h3>Аюулгүй байдлаа шалга</h3><p>Өөрт, тусламж хэрэгтэй хүнд болон орчинд аюул (замын хөдөлгөөн, гал, хий, цахилгаан) байгаа эсэхийг эхэлж хар. Өөрийгөө аюулд оруулахгүй.</p></div>
+          <div class="step"><h3>Хариу үйлдлийг шалга</h3><p>Мөрнөөс нь зөөлөн сэгсэрч, чанга дуугаар дуудаж үз. Хариу өгөхгүй бол ухаангүй гэж үз.</p></div>
+          <div class="step"><h3>103-д залга, тусламж дууд</h3><p>103 руу залгах эсвэл хажууд байгаа хүнээр залгуулна. Байршил, юу болсон, хэдэн хүн гэмтсэнийг тодорхой хэл.</p></div>
+          <div class="step"><h3>Амьсгалыг шалга</h3><p>Хүзүүг бага зэрэг арагш тонгойлгож, 10 секундээс ихгүй хугацаанд цээжний хөдөлгөөн, амьсгалыг ажигла.</p></div>
+          <div class="step"><h3>Шаардлагатай бол дарилт хий</h3><p>Амьсгалахгүй эсвэл хэвийн бус амьсгалж байвал даруй зүрх уушигны сэхээн хийж (доорх заавар) эхэл.</p></div>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3.5rem 0 1.2rem;text-align:center">Зүрх уушигны сэхээн (насанд хүрэгчид)</h2>
+        <div class="facts">
+          <div class="fact"><b>100–120</b><span>Минутанд дарилтын тоо</span></div>
+          <div class="fact"><b>5–6 см</b><span>Цээжийг дарах гүн</span></div>
+          <div class="fact"><b>30 : 2</b><span>Дарилт : амьсгал (сургагдсан бол)</span></div>
+        </div>
+        <div class="acc">
+          <details open>
+            <summary>Дарилт хийх дараалал</summary>
+            <div class="body">
+              <ol>
+                <li>Хүнийг хатуу, хавтгай гадаргуу дээр нуруугаар нь хэвтүүл.</li>
+                <li>Алганы үндсийг цээжний голд (өвчүүний доод хагаст) тавьж, нөгөө гараа дээр нь давхарла. Тохойгоо шулуун байлгаж, мөрөө гарынхаа яг дээр байрлуул.</li>
+                <li>Хүчтэй, хурдан дар: <strong>5–6 см гүн, минутанд 100–120 удаа</strong>. Дарилт бүрийн дараа цээжийг бүрэн өргөгдөхөд нь зөвшөөр.</li>
+                <li>Сургалтад хамрагдаагүй бол зогсолтгүй дарилтыг үргэлжлүүл. Сургагдсан бол 30 дарилт бүрийн дараа 2 амьсгал хий.</li>
+                <li>Ойр <strong>АЕД</strong> (автомат гаднах дефибриллятор) байвал авчруулж, дуут зааврыг нь дага.</li>
+                <li>Эмч, түргэн тусламж ирэх хүртэл, эсвэл хүн хөдөлж эхлэх хүртэл зогсоохгүй.</li>
+              </ol>
+              <p style="margin-top:.7rem">Хүүхэд, нярайд арга өөр тул 103-ын операторын зааврыг дага. Энэ заавар сургалтыг орлохгүй. Баталгаат анхны тусламжийн сургалтад хамрагдахыг зөвлөе.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2 style="font-size:1.6rem;margin:3.5rem 0 1.2rem;text-align:center">Түгээмэл нөхцөл байдал</h2>
+                <div class="finder">
+          <input type="search" id="fa-q" placeholder="Нөхцөл хайх: цус, түлэгдэлт, хахах, таталт…" aria-label="Нөхцөл байдал хайх" autocomplete="off">
+          <div class="row">
+            <span class="meta" id="fa-count" role="status"></span>
+            <span><button type="button" class="mini" id="fa-open">Бүгдийг нээх</button> <button type="button" class="mini" id="fa-close">Бүгдийг хаах</button></span>
+          </div>
+        </div>
+        <p class="empty" id="fa-empty" hidden>Илэрц олдсонгүй. Өөр түлхүүр үгээр оролдоно уу.</p>
+        
+        <div class="acc" id="situations">
+          <details>
+            <summary>🩸 Цус алдалт</summary>
+            <div class="body">
+              <ol>
+                <li>Цэвэр даавуу, боолтоор шархыг <strong>шууд, хүчтэй дар</strong>. Гараа бээлийтэй эсвэл полиэтилен уутаар хамгаал.</li>
+                <li>Даавуу цусаар норвол авалгүй, дээр нь шинийг нэм.</li>
+                <li>Гэмтсэн мөчийг зүрхнээс дээш өргө, хүнийг хэвтүүлж дулаацуул.</li>
+                <li>Хүчтэй, зогсохгүй цус алдаж байвал 103 руу залга.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>🔥 Түлэгдэлт</summary>
+            <div class="body">
+              <ol>
+                <li>Түлэгдсэн хэсгийг <strong>20 минут орчим урсаж буй сэрүүн усаар</strong> хөргө. Мөс, маш хүйтэн ус хэрэглэхгүй.</li>
+                <li>Бөгж, бугуйвч, нягт хувцсыг хавдахаас өмнө болгоомжтой тайлна. Хувцас арьсанд наалдсан бол битгий татаж авна.</li>
+                <li>Цэвэр, наалдамтгай биш боолтоор хөнгөн халхал.</li>
+              </ol>
+              <p class="dont"><strong>Хийж болохгүй:</strong> цэврүүг хагалах, тос, шүүс, шар тос түрхэх.</p>
+              <p>Нүүр, гар, үе мөч, том талбай, химийн болон цахилгаанд түлэгдсэн, хүүхэд, настанд 103 руу залга.</p>
+            </div>
+          </details>
+          <details>
+            <summary>😮 Хахах (насанд хүрэгчид)</summary>
+            <div class="body">
+              <ol>
+                <li>"Чи хахаж байна уу?" гэж асуу. Ханиалгаж, ярьж чадаж байвал ханиалгахыг нь дэмж.</li>
+                <li>Ярьж, ханиалгаж, амьсгалж чадахгүй бол урагш бөхийлгөж, <strong>мөрний ясны хооронд 5 удаа</strong> хүчтэй цохи.</li>
+                <li>Дараа нь араас нь тэврэн, хоёр гарыг хүйн дээр нударгалж, <strong>5 удаа дотогш дээш түлхэ</strong>.</li>
+                <li>Хоёр аргыг ээлжлэн үргэлжлүүл. Ухаан алдвал 103 руу залгаж, сэхээн хий.</li>
+              </ol>
+              <p>Жирэмсэн хүн болон нярайд арга өөр тул 103-ын зааврыг дага.</p>
+            </div>
+          </details>
+          <details>
+            <summary>🧠 Цус харвалт, зүрхний шигдээсийн шинж</summary>
+            <div class="body">
+              <p><strong>Цус харвалт</strong> (хурдан таних): <strong>Нүүр</strong> хазайх, <strong>Гар</strong> нэг талдаа сулрах, <strong>Яриа</strong> ойлгомжгүй болох. Нэг шинж ч илэрвэл <strong>Цаг</strong> алдалгүй 103 руу залга. Шинж илэрсэн цагийг тэмдэглэ.</p>
+              <p style="margin-top:.6rem"><strong>Зүрхний шигдээс:</strong> цээж даралтах, өвдөх, мөр, эрүү, гар руу дамжих өвдөлт, хүйт хөлс, дотор муухайрах, амьсгаадах.</p>
+              <ul style="margin-top:.5rem">
+                <li>103 руу даруй залга. Өөрөө машин барьж явахгүй.</li>
+                <li>Хүнийг амрааж, тухтай байрлуул, хэвтэхэд хүндрэлтэй бол хагас суулгана.</li>
+                <li>Идэх, уухыг бүү зөвшөөр.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>⚡ Таталт</summary>
+            <div class="body">
+              <ul>
+                <li>Дэргэдэх аюултай зүйлийг зайлуул, толгойн доор зөөлөн зүйл тавь.</li>
+                <li>Тайван байж, цагийг тэмдэглэ. Хүнийг барьж хязгаарлахгүй.</li>
+                <li><strong>Аманд юм хийхгүй.</strong></li>
+                <li>Таталт намжсаны дараа хажуугаар нь хэвтүүл (доорх тэмдэглэл).</li>
+                <li><strong>5 минутаас удвал</strong>, давтан тохиолдвол, анх удаа байвал, гэмтсэн бол 103 руу залга.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>🦴 Хугарал, мултрал</summary>
+            <div class="body">
+              <ul>
+                <li>Гэмтсэн хэсгийг хөдөлгөөнгүй болго. Зөв байрлалд оруулахыг оролдохгүй.</li>
+                <li>Банзал, нугалсан сонин, даавуугаар хөдөлгөөнгүй болгож, дээрээс нь халхавчтай мөс хийж хавангаа бууруул.</li>
+                <li>Толгой, хүзүү, нурууны гэмтэл сэжиглэвэл хүнийг хөдөлгөхгүй, 103 руу залга.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>☠️ Хордлого ба нүүрсний хийн хордлого</summary>
+            <div class="body">
+              <ul>
+                <li><strong>103 руу залга.</strong> Юунд, хэр хэмжээгээр хордсоныг мэдэж байвал (савны шошго) хэл.</li>
+                <li>Эмчийн зааваргүйгээр хүнийг бөөлжүүлэхгүй.</li>
+              </ul>
+              <p style="margin-top:.6rem"><strong>Нүүрсний хий (пийшин, зуух):</strong> толгой өвдөх, толгой эргэх, дотор муухайрах, нойрмоглох шинж илэрнэ. Аюулгүй бол хүнийг даруй цэвэр агаарт гарга, цонх, хаалгыг нээ, 103 руу залга. Өөрөө ч хий хуримтлагдсан өрөөнд удаан үлдэхгүй.</p>
+            </div>
+          </details>
+          <details>
+            <summary>❄️ Хөлдөлт, хэт хөрөлт</summary>
+            <div class="body">
+              <ul>
+                <li>Хүнийг дулаан газар оруулж, норсон хувцсыг сольж, хөнжилд ороо.</li>
+                <li>Дулаан (халуун биш) амтат уух зүйл өгч болно, ухаантай үед л.</li>
+                <li>Хөлдсөн хэсгийг үрэхгүй, шууд халуун ус, галд ойртуулахгүй.</li>
+                <li>Ухаан бүдгэрсэн, чичирхийлэл зогссон, их хөлдсөн бол 103 руу залга.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>🤧 Хүнд харшил</summary>
+            <div class="body">
+              <ul>
+                <li>Амьсгал давчдах, хэл, нүүр хавагнах, толгой эргэх, арьсанд тууралт гарвал <strong>103 руу даруй залга</strong>.</li>
+                <li>Хүнд өөрийн адреналин зүү (авто-инжектор) байвал заавраар нь хэрэглэхэд туслана.</li>
+                <li>Хүнийг хэвтүүлж, хөлийг өргө. Амьсгалахад хүндрэлтэй бол хагас суулгана.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>🛌 Ухаангүй, гэхдээ амьсгалж байгаа хүн</summary>
+            <div class="body">
+              <ol>
+                <li>103 руу залга.</li>
+                <li>Хүнийг <strong>хажуугаар нь хэвтүүл</strong>: ойрын гарыг мөрөөс нь тохойгоор нугалж, хол талын гарыг хацар дор тавь, хол талын өвдгийг нугалж өөрт чинь эргүүл.</li>
+                <li>Хүзүүг бага зэрэг арагш хазайлгаж амьсгалын замыг чөлөөтэй байлга. Амьсгалыг тасралтгүй ажигла.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="grid" style="margin-top:3rem">
+          <div class="card">
+            <div class="ico">🧰</div>
+            <h3>Гэрийн анхны тусламжийн хайрцаг</h3>
+            <p>Хүн бүрийн гэрт байх нь зүйтэй:</p>
+            <ul class="check"><li>Боолт, марль, наалдамтгай наалт</li><li>Антисептик уусмал, нэг удаагийн бээлий</li><li>Хайч, хавчаар, термометр</li><li>Эмчийн зөвшөөрсөн хэрэглэдэг эм</li><li>103 болон ойр дотны хүмүүсийн дугаар</li></ul>
+          </div>
+          <div class="card">
+            <div class="ico">📞</div>
+            <h3>103-д залгахад</h3>
+            <ul class="check"><li>Хаана байгаагаа (хаяг, ойролцоох тэмдэгт газар) хэл</li><li>Юу болсон, хэдэн хүн гэмтсэнийг хэл</li><li>Хүний ухаан, амьсгалыг хэл</li><li>Оператор утсаа тасалтал битгий таслаарай</li></ul>
+          </div>
+        </div>
+        <div class="callout warn"><b>Анхаар:</b> Энэ хэсэг нь ерөнхий мэдээлэл бөгөөд мэргэжлийн сургалт, эмчийн тусламжийг орлохгүй. Эргэлзвэл 103 руу залгана уу.</div>
+      </div>
+    </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Сайтын хэсгүүд">
+    <a href="index.html">Танилцуулга</a>
+    <a href="nutrition.html">Хоол тэжээл</a>
+    <a href="firstaid.html" aria-current="page">Анхны тусламж</a>
+    <a href="exercise.html">Дасгал хөдөлгөөн</a>
+    <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </nav>
+    <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
+  </div>
+  <div class="wrap hint">
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хуудас солих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Дээш буцах">↑</button>
+
+<dialog id="help">
+  <h3>Гарын товчлол</h3>
+  <ul>
+    <li><span>Танилцуулга</span><kbd>1</kbd></li>
+    <li><span>Хоол тэжээл</span><kbd>2</kbd></li>
+    <li><span>Анхны тусламж</span><kbd>3</kbd></li>
+    <li><span>Дасгал хөдөлгөөн</span><kbd>4</kbd></li>
+    <li><span>Өвчин, сэргийлэлт</span><kbd>5</kbd></li>
+    <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
+    <li><span>Энэ цонх</span><kbd>?</kbd></li>
+    <li><span>Хаах</span><kbd>Esc</kbd></li>
+  </ul>
+  <button type="button" class="pill" id="help-close" style="border:0;cursor:pointer;font:inherit">Ойлголоо</button>
+</dialog>
+
+<script src="assets/common.js"></script>
+<script src="assets/firstaid.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нээлттэй Цонх | Эрүүл мэндийн мэдээллийн платформ</title>
+<meta name="description" content="Нээлттэй Цонх - эрүүл мэндийн мэдээлэл, ашиглах заавар, жижиг судалгаа.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='48' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M74 56L35 72V176L74 186M166 56L205 72V176L166 186' stroke-width='11.5'/%3E%3Cpath d='M120 48V192M74 114H166' stroke-width='11'/%3E%3Crect x='74' y='48' width='92' height='144' rx='10' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="home">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
+<header>
+  <nav class="wrap" aria-label="Үндсэн цэс">
+    <a class="brand" href="index.html" aria-label="Нээлттэй Цонх - нүүр" title="Нүүр хуудас · лого дээр дарж цонхыг нээх/хаах">
+      <span class="open-window-btn is-open" aria-hidden="true">
+        <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="windowGlowNav" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="window-glow" x="64" y="38" width="112" height="164" rx="16" fill="url(#windowGlowNav)" />
+          <g class="shutter-left"><path d="M74 56 L35 72 V176 L74 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g class="shutter-right"><path d="M166 56 L205 72 V176 L166 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <line x1="120" y1="48" x2="120" y2="192" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <line x1="74" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <rect x="74" y="48" width="92" height="144" rx="10" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Нээлттэй Цонх
+    </a>
+    <div class="links" id="links">
+      <a href="index.html" aria-current="page">Танилцуулга</a>
+      <a href="nutrition.html">Хоол тэжээл</a>
+      <a href="firstaid.html">Анхны тусламж</a>
+      <a href="exercise.html">Дасгал хөдөлгөөн</a>
+      <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </div>
+    <div class="nav-tools">
+      <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
+      <button id="menu" aria-label="Цэс">☰</button>
+    </div>
+  </nav>
+    <div class="subnav" id="subnav">
+    <div class="wrap">
+      <a href="#about">Танилцуулга</a>
+      <a href="#guide">Ашиглах заавар</a>
+      <a href="#video">Youtube Бичлэг</a>
+      <a href="#survey">Судалгаа</a>
+      <a href="#resources">Холбоос</a>
+      <a href="#map">Газрын зураг</a>
+    </div>
+  </div>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="Харагдах байдлын тохиргоо" hidden>
+    <h3>Загвар</h3>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-opt="dark" aria-pressed="true"><span>🌙</span>Харанхуй</button>
+      <button type="button" data-theme-opt="light" aria-pressed="false"><span>☀️</span>Гэгээтэй</button>
+      <button type="button" data-theme-opt="cb" aria-pressed="false"><span>👁</span>Өнгө ялгах</button>
+    </div>
+    <h3>Үсгийн хэмжээ</h3>
+    <div class="sizebar">
+      <button type="button" id="size-dec" aria-label="Үсгийг жижигрүүлэх">A−</button>
+      <output id="size-val" aria-live="polite">100%</output>
+      <button type="button" id="size-inc" aria-label="Үсгийг томруулах">A+</button>
+    </div>
+    <p class="tiny">"Өнгө ялгах" горим нь өнгө ялгахад бэрхшээлтэй хүмүүст зориулсан палитр, өндөр контраст, холбоос дор зураас, сонгосон хариултад ✓ тэмдэг ашиглана.</p>
+    <button type="button" class="reset" id="a11y-reset">Анхны тохиргоо руу буцаах</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap reveal">
+      <p class="eyebrow">Эрүүл мэндийн мэдээллийн платформ</p>
+      <h1>Нээлттэй Цонх.</h1>
+      <p class="lead">Эрүүл мэндийн найдвартай мэдээлэл, шаардлагатай үед хандах газар, өөрийн төлөвөө шалгах энгийн арга нэг дор.</p>
+      <a href="#guide" class="pill">Хэрхэн ашиглах</a>
+      <a href="#survey" class="pill ghost">Судалгаанд оролцох ›</a>
+      <div class="orb" aria-hidden="true"></div>
+    </div>
+  </section>
+
+
+  <!-- Сайтын хэсгүүд -->
+  <section id="sections">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Сайтын хэсгүүд</p>
+        <h2>Хэрэгтэй мэдээллээ<br>сонгоорой.</h2>
+        <p class="lead">Хэсэг бүр тусдаа хуудастай. Дээд цэснээс эсвэл доорх картаас нээнэ үү.</p>
+      </div>
+      <div class="grid">
+        <a class="card portal reveal" href="nutrition.html"><div class="ico">🥗</div><h3>Хоол тэжээл</h3><p>Эрүүл хоол хүнс, аминдэм, эрдэс бодис.</p><span class="more">Нээх</span></a>
+        <a class="card portal reveal" href="firstaid.html"><div class="ico">🚑</div><h3>Анхны тусламж</h3><p>Яаралтай тусламжийн үндсэн заавар.</p><span class="more">Нээх</span></a>
+        <a class="card portal reveal" href="exercise.html"><div class="ico">🏃</div><h3>Дасгал хөдөлгөөн</h3><p>Биеийн хөдөлгөөн ба бие бялдрын чийрэгжилт.</p><span class="more">Нээх</span></a>
+        <a class="card portal reveal" href="diseases.html"><div class="ico">🛡️</div><h3>Өвчин, сэргийлэлт</h3><p>Нийтлэг өвчин ба урьдчилан сэргийлэх арга.</p><span class="more">Нээх</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Танилцуулга</p>
+        <h2>Эрүүл мэндэд<br>нээлттэй хандъя.</h2>
+        <p class="lead">Бие махбодь болон сэтгэл санааны эрүүл мэндийн талаар ил тод ярьж, зөв мэдээлэл, зөв үйлчилгээнд хүргэх нь бидний зорилго.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="ico">🚑</div>
+          <h3>Яаралтай тусламж</h3>
+          <p>Нэн шаардлагатай үед түргэн тусламжийн 103 дугаар болон үйлчилгээний мэдээлэл.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🧠</div>
+          <h3>Сэтгэцийн эрүүл мэнд</h3>
+          <p>Сэтгэл санааны асуудалд мэргэжлийн тусламж авах хаяг, мэдээллийн эх сурвалж.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">📋</div>
+          <h3>Өөрийгөө шалгах</h3>
+          <p>Нойр, стресс, хөдөлгөөний талаарх богино судалгаагаар өдөр тутмын хэвшлээ харна.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Ашиглах заавар</p>
+        <h2>4 алхамаар<br>энгийн.</h2>
+        <p class="lead">Сайтыг ашиглахад тусгай бүртгэл шаардлагагүй.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Хэсгээ сонгоно</h3><p>Дээд цэснээс Хоол тэжээл, Анхны тусламж, Дасгал хөдөлгөөн, Өвчин сэргийлэлтийн хуудсыг нээж уншина.</p></div>
+        <div class="step reveal"><h3>Бичлэгүүдийг үзнэ</h3><p>"Youtube Бичлэг" хэсгээс эрүүл мэндийн бичлэгүүдийг үзнэ.</p></div>
+        <div class="step reveal"><h3>Судалгаанд оролцоно</h3><p>4 асуултад хариулаад нэгдсэн дүнтэй танилцана. Нэр, дугаар асуухгүй.</p></div>
+        <div class="step reveal"><h3>Шаардлагатай үед холбогдоно</h3><p>"Холбоос" хэсгээс 103 болон Сэтгэцийн эрүүл мэндийн төвийн сайтад шилжинэ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Youtube Бичлэг</p>
+        <h2>Үзээд ойлго.</h2>
+        <p class="lead">Эрүүл мэндийн талаарх бичлэгүүд. Дарж тоглуулна уу.</p>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <!-- Survey -->
+  <section id="survey">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Жижиг судалгаа</p>
+        <h2>Таны өдөр<br>хэр байна?</h2>
+        <p class="lead">Дөрвөн богино асуулт. Хариулт нэргүй бөгөөд нэр, утасны дугаар цуглуулахгүй.</p>
+      </div>
+
+      <form class="survey reveal" id="survey-form">
+        <fieldset>
+          <legend>1. Сүүлийн долоо хоногт өдөрт дунджаар хэдэн цаг унтсан бэ?</legend>
+          <div class="opts" data-q="sleep">
+            <label><input type="radio" name="sleep" value="Хоёр хүртэл" required><span>&lt; 5 цаг</span></label>
+            <label><input type="radio" name="sleep" value="5-6 цаг"><span>5–6 цаг</span></label>
+            <label><input type="radio" name="sleep" value="7-8 цаг"><span>7–8 цаг</span></label>
+            <label><input type="radio" name="sleep" value="9+ цаг"><span>9+ цаг</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Стрессийн түвшин хэр байна?</legend>
+          <div class="opts">
+            <label><input type="radio" name="stress" value="Бага" required><span>Бага</span></label>
+            <label><input type="radio" name="stress" value="Дунд"><span>Дунд</span></label>
+            <label><input type="radio" name="stress" value="Өндөр"><span>Өндөр</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Долоо хоногт хэд хоног биеийн хөдөлгөөн хийдэг вэ?</legend>
+          <div class="opts">
+            <label><input type="radio" name="move" value="0-1 өдөр" required><span>0–1</span></label>
+            <label><input type="radio" name="move" value="2-3 өдөр"><span>2–3</span></label>
+            <label><input type="radio" name="move" value="4+ өдөр"><span>4+</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>4. Шаардлагатай үед эмчид хандахаас хойш тавьдаг уу?</legend>
+          <div class="opts">
+            <label><input type="radio" name="delay" value="Үгүй" required><span>Үгүй</span></label>
+            <label><input type="radio" name="delay" value="Заримдаа"><span>Заримдаа</span></label>
+            <label><input type="radio" name="delay" value="Ихэвчлэн"><span>Ихэвчлэн</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5. Таны насны ангилал?</legend>
+          <div class="opts">
+            <label><input type="radio" name="age" value="under_18" required><span>18-аас доош</span></label>
+            <label><input type="radio" name="age" value="18-24"><span>18–24</span></label>
+            <label><input type="radio" name="age" value="25-34"><span>25–34</span></label>
+            <label><input type="radio" name="age" value="35-44"><span>35–44</span></label>
+            <label><input type="radio" name="age" value="45-59"><span>45–59</span></label>
+            <label><input type="radio" name="age" value="60+"><span>60+</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="pill" id="submit-btn">Илгээх</button>
+        <p class="note" id="status" role="status" style="grid-column:1/-1"></p>
+
+        <div class="result" id="result" aria-live="polite">
+          <h3 id="res-title">Баярлалаа!</h3>
+          <p class="note" id="score" style="margin:0 0 14px"></p>
+          <div id="bars"></div>
+          <div class="tip" id="tip"></div>
+          <p class="note">Энэ судалгаа оношлогоо биш, зөвхөн мэдээллийн зорилготой. Санаа зовоосон шинж тэмдэг байвал эмчид хандаарай.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Холбоос</p>
+        <h2>Тусламж<br>хэрэгтэй үед.</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="ico">🚑</div>
+          <h3>103 – Түргэн тусламж</h3>
+          <p>Улаанбаатар хотын түргэн тусламжийн албаны албан ёсны сайт.</p>
+          <a class="more" href="https://www.103.ub.gov.mn/" target="_blank" rel="noopener">103.ub.gov.mn</a>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🧠</div>
+          <h3>Сэтгэцийн эрүүл мэндийн үндэсний төв</h3>
+          <p>Сэтгэцийн эрүүл мэндийн мэдээлэл, үйлчилгээний албан ёсны сайт.</p>
+          <a class="more" href="https://ncmh.gov.mn/" target="_blank" rel="noopener">ncmh.gov.mn</a>
+        </div>
+      </div>
+      <div class="emergency reveal" style="margin-top:22px">
+        <div>
+          <h3>Амь насанд аюултай нөхцөл байна уу?</h3>
+          <p>Яаралтай түргэн тусламж дуудна уу.</p>
+        </div>
+        <a class="call" href="tel:103">📞 103</a>
+      </div>
+    </div>
+  </section>
+  <!-- Map -->
+  <section id="map">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Газрын зураг</p>
+        <h2>Ойролцоох<br>эмнэлэг, эмийн сан.</h2>
+        <p class="lead">Нэрээр эсвэл төрлөөр хайна уу. Хайлтыг OpenStreetMap-ийн Nominatim үйлчилгээ гүйцэтгэнэ.</p>
+      </div>
+      <div class="map-wrap reveal">
+        <div class="map-side">
+          <form class="map-form" id="map-form" role="search">
+            <input type="search" id="map-q" placeholder="Жишээ: Нэгдүгээр эмнэлэг" aria-label="Газар хайх" autocomplete="off">
+            <button type="submit" class="pill" id="map-go">Хайх</button>
+          </form>
+          <div class="chips">
+            <button type="button" class="chip" data-q="hospital in Ulaanbaatar">🏥 Эмнэлэг</button>
+            <button type="button" class="chip" data-q="pharmacy in Ulaanbaatar">💊 Эмийн сан</button>
+            <button type="button" class="chip" data-q="clinic in Ulaanbaatar">🩺 Клиник</button>
+            <button type="button" class="chip" data-q="dentist in Ulaanbaatar">🦷 Шүдний эмнэлэг</button>
+            <button type="button" class="chip" id="map-locate">📍 Миний байршил</button>
+          </div>
+          <p class="note" id="map-status" role="status" style="margin-top:0">Дээрх товчнуудаас сонгох эсвэл хайх газраа бичнэ үү.</p>
+          <ul class="map-list" id="map-list"></ul>
+        </div>
+        <div id="map-canvas" role="region" aria-label="Газрын зураг"></div>
+      </div>
+      <p class="note center">Хайлт: OpenStreetMap Nominatim · Газрын зураг: © OpenStreetMap contributors. Байршлыг зөвхөн хайлтын бүсийг тодорхойлоход ашиглана.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Сайтын хэсгүүд">
+    <a href="index.html" aria-current="page">Танилцуулга</a>
+    <a href="nutrition.html">Хоол тэжээл</a>
+    <a href="firstaid.html">Анхны тусламж</a>
+    <a href="exercise.html">Дасгал хөдөлгөөн</a>
+    <a href="diseases.html">Өвчин, сэргийлэлт</a>
+    </nav>
+    <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
+  </div>
+  <div class="wrap hint">
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хуудас солих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Дээш буцах">↑</button>
+
+<dialog id="help">
+  <h3>Гарын товчлол</h3>
+  <ul>
+    <li><span>Танилцуулга</span><kbd>1</kbd></li>
+    <li><span>Хоол тэжээл</span><kbd>2</kbd></li>
+    <li><span>Анхны тусламж</span><kbd>3</kbd></li>
+    <li><span>Дасгал хөдөлгөөн</span><kbd>4</kbd></li>
+    <li><span>Өвчин, сэргийлэлт</span><kbd>5</kbd></li>
+    <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
+    <li><span>Энэ цонх</span><kbd>?</kbd></li>
+    <li><span>Хаах</span><kbd>Esc</kbd></li>
+  </ul>
+  <button type="button" class="pill" id="help-close" style="border:0;cursor:pointer;font:inherit">Ойлголоо</button>
+</dialog>
+
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
